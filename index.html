@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Informações do Brasil</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        img {
+            width: 200px;
+            margin-top: 15px;
+        }
+
+        .card {
+            margin: auto;
+            width: 500px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌎 Consulta País</h1>
+
+    <button onclick="buscarPais()">
+        Buscar Brasil
+    </button>
+
+    <div class="card">
+        <h2 id="nome"></h2>
+
+        <img id="bandeira" src="" alt="Bandeira">
+
+        <p id="capital"></p>
+        <p id="regiao"></p>
+        <p id="populacao"></p>
+        <p id="idioma"></p>
+    </div>
+
+    <script>
+
+        async function buscarPais() {
+
+            const resposta = await fetch(
+                "https://restcountries.com/v3.1/name/brasil"
+            );
+
+            const dados = await resposta.json();
+
+            const pais = dados[0];
+
+            document.getElementById("nome").innerText =
+                pais.name.common;
+
+            document.getElementById("bandeira").src =
+                pais.flags.png;
+
+            document.getElementById("capital").innerText =
+                "Capital: " + pais.capital[0];
+
+            document.getElementById("regiao").innerText =
+                "Região: " + pais.region;
+
+            document.getElementById("populacao").innerText =
+                "População: " + pais.population.toLocaleString();
+
+            document.getElementById("idioma").innerText =
+                "Idioma: " + Object.values(pais.languages)[0];
+        }
+
+    </script>
+
+</body>
+</html>
